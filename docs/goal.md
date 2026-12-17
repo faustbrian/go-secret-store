@@ -28,14 +28,9 @@ These records are planning authority, not implementation evidence.
   absent from installable consumer catalogs.
 - Record only the inferred repository identity and known absence of an
   implemented package contract.
-- Validate the planning metadata locally and in hosted CI with immutable,
-  checksum-verified public `go-library-tools` v2.5.1 tooling, without building
-  it from source. Keep ordinary structure, specification and links offline,
-  with unconditional secret checks and explicit online authority refresh.
-- Preserve the local `make ci` structural contract in hosted verification;
-  PR/push secrets use the validated immutable change range, while local and
-  scheduled/manual checks retain whole-tree scans. Keep online specification
-  refresh explicit through `make check-online` and scheduled/manual CI.
+- Run the same `scripts/check.sh` locally and in CI, with tools pinned in
+  `tools/go.mod`. PR/push secret scans cover the new commits; the weekly
+  schedule scans the full history.
 - Do not claim responsibility, family, dependencies, backends, package name,
   installation, runtime behavior, compatibility, tags, or release status.
 
